@@ -4,6 +4,8 @@
  */
 package View;
 
+import javax.swing.JOptionPane;
+import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -12,11 +14,13 @@ import javax.swing.table.DefaultTableModel;
  */
 public class Pagamento extends javax.swing.JFrame {
 
-    /**
-     * Creates new form Pagamento
-     */
-    public Pagamento() {
+    private int linhaSelecionado; 
+    private Dashboard dash;
+    
+    public Pagamento(Dashboard dash, int linha) {
         initComponents();
+        this.linhaSelecionado = linha;
+        this.dash = dash;
     }
 
     /**
@@ -33,6 +37,8 @@ public class Pagamento extends javax.swing.JFrame {
         jButton1 = new javax.swing.JButton();
         txtMetodo = new javax.swing.JComboBox<>();
         jLabel8 = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
+        txtDuracao = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Finalizar pagamento");
@@ -58,6 +64,8 @@ public class Pagamento extends javax.swing.JFrame {
         jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel8.setText("EFECTUAR PAGAMENTO");
 
+        jLabel1.setText("Duração da Hospedagem");
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -68,7 +76,9 @@ public class Pagamento extends javax.swing.JFrame {
                     .addComponent(jLabel4)
                     .addComponent(jLabel8, javax.swing.GroupLayout.DEFAULT_SIZE, 281, Short.MAX_VALUE)
                     .addComponent(txtMetodo, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(txtDuracao))
                 .addGap(0, 38, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -76,11 +86,15 @@ public class Pagamento extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(43, 43, 43)
                 .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(74, 74, 74)
+                .addGap(18, 18, 18)
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtDuracao, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
                 .addComponent(jLabel4)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtMetodo, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(44, 44, 44)
+                .addGap(26, 26, 26)
                 .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(40, Short.MAX_VALUE))
         );
@@ -103,11 +117,35 @@ public class Pagamento extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-       Dashboard dash = new Dashboard();               
-//       DefaultTableModel tabelaClientes = (DefaultTableModel) dash.clientes.getModel();
-        System.out.println(dash.clientes.getSelectedRow());
-//       tabelaClientes.setValueAt("Indisponivel", dash.clientes.getSelectedRow(), 6);
-       this.setVisible(false);
+       String metodo = txtMetodo.getSelectedItem().toString();
+       DefaultTableModel tabelaClientes = (DefaultTableModel) dash.clientes.getModel();
+       
+       //vericao
+        String quarto = tabelaClientes.getValueAt(dash.clientes.getSelectedRow(), 3).toString();
+        String preco;
+        switch (quarto) {
+            case "#01 - Solteiro", "#02 - Solteiro", "#03 - Solteiro" -> preco = "500";
+            case "#04 - Casal", "#05 - Casal" -> preco = "1500";
+            case "#06 - Suite", "#07 - Suite", "#08 - Suite" -> preco = "2500";
+            case "#09 - Presidencial" -> preco= "5000";
+            default -> throw new AssertionError();
+        }
+        
+             
+        float duracao = Float.parseFloat(txtDuracao.getText());
+        float preco_convetido =  Float.parseFloat(preco);
+        float total_pagar = duracao * preco_convetido;
+        
+        int confirm = JOptionPane.showConfirmDialog(this, "VALOR A APAGAR: " + total_pagar + " MT");
+       if (confirm == 0) {
+            JOptionPane.showMessageDialog(this, "PAGAMENTO EFECTUADO COM SUCESSO!");
+            tabelaClientes.setValueAt("Indisponivel", linhaSelecionado, 7);
+            tabelaClientes.setValueAt(metodo, linhaSelecionado, 6);
+       } else if (confirm == 1 || confirm == 2) {
+            JOptionPane.showMessageDialog(this, "PAGAMENTO CANCELADO!");
+       }
+       this.dispose();
+            
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
@@ -140,15 +178,17 @@ public class Pagamento extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new Pagamento().setVisible(true);
+//                new Pagamento().setVisible(true);
             }
         });
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel8;
+    private javax.swing.JTextField txtDuracao;
     public javax.swing.JComboBox<String> txtMetodo;
     // End of variables declaration//GEN-END:variables
 }

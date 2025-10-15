@@ -60,7 +60,7 @@ public class Login extends javax.swing.JFrame {
         jLabel4.setText("Senha");
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel5.setText("HOTEL UNIVERSIADE ROVUMA");
+        jLabel5.setText("HOTEL UNIVERSIDADE ROVUMA");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);

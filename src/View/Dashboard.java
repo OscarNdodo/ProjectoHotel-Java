@@ -200,9 +200,9 @@ public class Dashboard extends javax.swing.JFrame {
                                     .addComponent(jLabel2))
                                 .addComponent(jLabel3))
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(txtContacto, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
-                                .addComponent(txtQuarto)
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                .addComponent(txtQuarto, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
+                                .addComponent(txtContacto)
                                 .addComponent(txtCliente)))))
                 .addContainerGap(47, Short.MAX_VALUE))
         );
@@ -216,11 +216,11 @@ public class Dashboard extends javax.swing.JFrame {
 
             },
             new String [] {
-                "#ID", "CLIENTE", "CONTACTO", "QUARTO", "PRECO", "DATA", "ESTADO"
+                "#ID", "CLIENTE", "CONTACTO", "QUARTO", "PRECO", "DATA", "PAGAMENTO", "ESTADO"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false
+                false, false, false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -348,8 +348,12 @@ public class Dashboard extends javax.swing.JFrame {
             estado = "Ocupado";
         }
         
+        int id = tabelaClientes.getRowCount() + 1;
+        
+        String pagamento = "Pendente";
+        
         String quarto = txtQuarto.getSelectedItem().toString();
-        Object[] linha = {tabelaClientes.getRowCount() + 1, txtCliente.getText(), txtContacto.getText(), quarto, txtPreco.getText(), data, estado};
+        Object[] linha = {tabelaClientes.getRowCount() + 1, txtCliente.getText(), txtContacto.getText(), quarto, txtPreco.getText(), data, pagamento, estado};
        
         if (txtCliente.getText().isEmpty() || txtCliente.getText().length() < 3) {
             JOptionPane.showMessageDialog(this, "Nome do cliente deve ter pelo menos 3 caracteres.");
@@ -375,20 +379,24 @@ public class Dashboard extends javax.swing.JFrame {
       
         DefaultTableModel tabelaClientes = (DefaultTableModel) clientes.getModel();  
         if (evt.isPopupTrigger()) {    
-            if (tabelaClientes.getValueAt(clientes.getSelectedRow(), 6).equals("Ocupado")) {
+            if (tabelaClientes.getValueAt(clientes.getSelectedRow(), 7).equals("Ocupado")) {
                 Ocupar.setVisible(false);
                 Finalizar.setEnabled(true);
                 Finalizar.setVisible(true);
-            } else if (tabelaClientes.getValueAt(clientes.getSelectedRow(), 6).equals("Expirado")){
+            } else if (tabelaClientes.getValueAt(clientes.getSelectedRow(), 7).equals("Expirado")){
                 Ocupar.setVisible(false);
                 Finalizar.setVisible(false);
             }
             jPopupMenu1.show(clientes, evt.getX(), evt.getY());
         }
+        
+        
     }//GEN-LAST:event_clientesMouseReleased
 
     private void RemoverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RemoverActionPerformed
         DefaultTableModel tabelaClientes = (DefaultTableModel) clientes.getModel();
+        String quarto = tabelaClientes.getValueAt(clientes.getSelectedRow(), 3).toString();
+        txtQuarto.addItem(quarto);
         tabelaClientes.removeRow(clientes.getSelectedRow());
     }//GEN-LAST:event_RemoverActionPerformed
 
@@ -400,7 +408,7 @@ public class Dashboard extends javax.swing.JFrame {
         DefaultTableModel tabelaClientes = (DefaultTableModel) clientes.getModel();
         txtCliente.setText(clientes.getValueAt(clientes.getSelectedRow(), 1).toString());
         txtContacto.setText(clientes.getValueAt(clientes.getSelectedRow(), 2).toString());
-        txtQuarto.setSelectedItem(clientes.getValueAt(clientes.getSelectedRow(), 3).toString());
+        txtQuarto.addItem(clientes.getValueAt(clientes.getSelectedRow(), 3).toString());
         txtPreco.setText(clientes.getValueAt(clientes.getSelectedRow(), 4).toString());
         tabelaClientes.removeRow(clientes.getSelectedRow());
     }//GEN-LAST:event_EditarActionPerformed
@@ -415,8 +423,8 @@ public class Dashboard extends javax.swing.JFrame {
 
     private void OcuparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_OcuparActionPerformed
         DefaultTableModel tabelaClientes = (DefaultTableModel) clientes.getModel();      
-        if (tabelaClientes.getValueAt(clientes.getSelectedRow(), 6).equals("Reservado")) {
-           tabelaClientes.setValueAt("Ocupado", clientes.getSelectedRow(), 6);
+        if (tabelaClientes.getValueAt(clientes.getSelectedRow(), 7).equals("Reservado")) {
+           tabelaClientes.setValueAt("Ocupado", clientes.getSelectedRow(), 7);
            Ocupar.setVisible(false);
            Finalizar.setEnabled(true);
         }
@@ -451,7 +459,7 @@ public class Dashboard extends javax.swing.JFrame {
             case "#01 - Solteiro", "#02 - Solteiro", "#03 - Solteiro" -> preco = "500";
             case "#04 - Casal", "#05 - Casal" -> preco = "1500";
             case "#06 - Suite", "#07 - Suite", "#08 - Suite" -> preco = "2500";
-            case "#09 Presidencial" -> preco= "5000";
+            case "#09 - Presidencial" -> preco= "5000";
             default -> throw new AssertionError();
         }
         
@@ -459,9 +467,9 @@ public class Dashboard extends javax.swing.JFrame {
     }//GEN-LAST:event_txtQuartoMousePressed
 
     private void FinalizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_FinalizarActionPerformed
-//        DefaultTableModel tabelaClientes = (DefaultTableModel) clientes.getModel();
-//        Pagamento telaPagamento = new Pagamento();
-        new Pagamento().setVisible(true);
+        int linhaSelecionada = clientes.getSelectedRow();
+        Pagamento classPagamento = new Pagamento(this, linhaSelecionada);
+        classPagamento.setVisible(true);
     }//GEN-LAST:event_FinalizarActionPerformed
 
     
@@ -482,8 +490,8 @@ public class Dashboard extends javax.swing.JFrame {
 
     for (int i = 0; i < tabelaClientes.getRowCount(); i++) {
         if (horaAtual.isAfter(limite) || horaAtual.equals(limite)) {
-            if (tabelaClientes.getValueAt(i, 6).equals("Reservado")) {
-                tabelaClientes.setValueAt("Expirado", i, 6);
+            if (tabelaClientes.getValueAt(i, 7).equals("Reservado")) {
+                tabelaClientes.setValueAt("Expirado", i, 7);
                 System.out.println("Linha " + i + ": Expirado (já são 14h ou mais)");
             }
         } else {

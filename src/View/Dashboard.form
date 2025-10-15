@@ -235,10 +235,10 @@
                                       <Component id="jLabel3" alignment="0" min="-2" max="-2" attributes="0"/>
                                   </Group>
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                      <Component id="txtContacto" pref="40" max="32767" attributes="0"/>
-                                      <Component id="txtQuarto" alignment="0" max="32767" attributes="0"/>
-                                      <Component id="txtCliente" alignment="0" max="32767" attributes="0"/>
+                                  <Group type="103" groupAlignment="1" max="-2" attributes="0">
+                                      <Component id="txtQuarto" pref="40" max="32767" attributes="0"/>
+                                      <Component id="txtContacto" alignment="1" max="32767" attributes="0"/>
+                                      <Component id="txtCliente" alignment="1" max="32767" attributes="0"/>
                                   </Group>
                               </Group>
                           </Group>
@@ -383,13 +383,14 @@
                       <Font name="Segoe UI" size="14" style="1"/>
                     </Property>
                     <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
-                      <Table columnCount="7" rowCount="0">
+                      <Table columnCount="8" rowCount="0">
                         <Column editable="false" title="#ID" type="java.lang.Object"/>
                         <Column editable="false" title="CLIENTE" type="java.lang.Object"/>
                         <Column editable="false" title="CONTACTO" type="java.lang.Object"/>
                         <Column editable="false" title="QUARTO" type="java.lang.Object"/>
                         <Column editable="false" title="PRECO" type="java.lang.Object"/>
                         <Column editable="false" title="DATA" type="java.lang.Object"/>
+                        <Column editable="false" title="PAGAMENTO" type="java.lang.Object"/>
                         <Column editable="false" title="ESTADO" type="java.lang.Object"/>
                       </Table>
                     </Property>
